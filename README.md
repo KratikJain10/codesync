@@ -143,8 +143,8 @@ graph TB
     end
 
     UI --> API
-    YC <-->|"CRDT Sync"| YS
-    SC <-->|"Chat & Cursors"| WS
+    YC <-->|CRDT Sync| YS
+    SC <-->|Chat and Cursors| WS
     API --> PG
     API --> RD
     WS --> RD
@@ -169,7 +169,7 @@ sequenceDiagram
     B->>Y: Edit (CRDT update)
     Y->>R: Persist state
     Y->>A: Broadcast update
-    Note over A,B: All changes merge automatically — zero conflicts
+    Note over A,B: All changes merge automatically - zero conflicts
 ```
 
 ### Code Execution Pipeline
@@ -179,7 +179,7 @@ graph LR
     A["User clicks Run"] --> B["POST /api/execute"]
     B --> C{"BullMQ Queue"}
     C --> D["Worker picks job"]
-    D --> E["Docker Sandbox\n50MB RAM | 0.5 CPU\nNo network | 10s timeout"]
+    D --> E["Docker Sandbox<br/>50MB RAM, 0.5 CPU<br/>No network, 10s timeout"]
     E --> F["stdout + stderr"]
     F --> G["Poll GET /api/execute/:id"]
     G --> H["Display in terminal"]
